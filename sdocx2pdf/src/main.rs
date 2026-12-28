@@ -141,6 +141,19 @@ struct Args {
     )]
     marker_width_multiplier: f32,
 
+    /// Gives every page in the output PDF a white background colour. Disabled by default.
+    ///
+    /// Normally, the background colours of all pages are reproduced in the output PDF as they are
+    /// specified in the input document. This flag disables that behaviour and gives every page a
+    /// white background. This is useful for saving ink when printing, especially since the "white"
+    /// background colour offered in the app is actually a very light grey.
+    #[arg(
+        long,
+        help = "Override all page background colours with pure white",
+        long_help
+    )]
+    force_white_bg: bool,
+
     // !!! - Do not rename this without changing `DETAILED_ERRORS_ARG_NAME` to match.
     #[arg(
         long,
@@ -203,7 +216,9 @@ fn create_document_pdf(
 
         let mut page_ctx = PageConversionCtx::new(&page, pdf_page.surface());
 
-        if let Some([b, g, r, a]) = page.background_colour() {
+        if args.force_white_bg {
+            page_ctx.fill_background(255, 255, 255, 255);
+        } else if let Some([b, g, r, a]) = page.background_colour() {
             page_ctx.fill_background(r, g, b, a);
         }
 
