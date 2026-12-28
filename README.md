@@ -23,7 +23,7 @@ mathematically using smooth curves, and produces a PDF containing those curves. 
 - add handwriting and shapes to PDFs by hand in SNotes and get a vector PDF with your annotations
   on top of the original PDF (with searchable/selectable text) using sdocx2pdf.
 
-**As of sdocx2pdf v0.5.0, handwriting, shapes, embedded PDFs and images are represented
+**As of sdocx2pdf v0.6.0, handwriting, shapes, embedded PDFs and images are represented
 in converted documents.**
 
 There are options for splitting pageless documents into pages based either on page length or on the
@@ -186,6 +186,16 @@ Options:
 
           [default: 1]
 
+      --force-white-bg
+          Gives every page in the output PDF a white background colour. Disabled by
+          default.
+
+          Normally, the background colours of all pages are reproduced in the output PDF
+          as they are specified in the input document. This flag disables that behaviour
+          and gives every page a white background. This is useful for saving ink when
+          printing, especially since the "white" background colour offered in the app is
+          actually a very light grey.
+
       --detailed-errors
           Show (very) detailed error messages if opening/parsing/converting fails
 
@@ -262,9 +272,9 @@ points. For some pens, the width of the bean is determined using pressure.
 
 [^2]:
     Technically, there are some types of objects that could exist but which the apps never create
-    (as far as I can tell). These include plots and tables. The library does not parse these
-    objects because I have never been able to create them. As of June 2026, the library can parse
-    any object that you can add to a document in the Android app.
+    (as far as I can tell). The library does not parse these objects because I have never been able
+    to create them. As of June 2026, the library can parse any object that you can add to a
+    document in the Android app.
 
 [^3]:
     The full bean is not always created. The round ends make for better connections, because the
